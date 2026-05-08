@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The QuizMaster - Test Your Knowledge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <input type="radio" id="home-tab" name="page" value="home" checked>
+    <input type="radio" id="login-tab" name="page" value="login">
+    <input type="radio" id="signup-tab" name="page" value="signup">
+    <input type="radio" id="quiz-tab" name="page" value="quiz">
+    <input type="radio" id="tasks-tab" name="page" value="tasks">
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">QuizMaster</div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span class="welcome-text">Welcome, <span id="userName"></span></span>
+                <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+            </div>
+            <ul class="nav-menu">
+                <li><label for="home-tab" class="nav-link">Home</label></li>
+                <li id="loginNav"><label for="login-tab" class="nav-link">Login</label></li>
+                <li id="signupNav"><label for="signup-tab" class="nav-link">Signup</label></li>
+                <li><label for="quiz-tab" class="nav-link">Quiz</label></li>
+                <li><label for="tasks-tab" class="nav-link">Tasks</label></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page">
+        <div class="hero">
+            <h1>Welcome to QuizMaster </h1>
+            <p>Test your knowledge with our interactive quizzes</p>
+            <div class="hero-buttons">
+                <label for="quiz-tab" class="btn btn-primary">Start Quiz</label>
+                <label for="login-tab" class="btn btn-secondary">Login</label>
+            </div>
+        </div>
+        <div class="features">
+            <div class="feature-card">
+                <h3>📚 Comprehensive Quizzes</h3>
+                <p>Multiple categories and difficulty levels</p>
+            </div>
+            <div class="feature-card">
+                <h3>✅ Task Manager</h3>
+                <p>Track your learning progress</p>
+            </div>
+            <div class="feature-card">
+                <h3>🏆 Achievements</h3>
+                <p>Earn badges and unlock new content</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGIN PAGE -->
+    <section id="login" class="page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <h2>Login</h2>
+                <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="password" required placeholder="Enter your password">
+                    </div>
+                    <div class="remember-forgot">
+                        <label class="checkbox">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+                <p class="auth-link">Don't have an account? <label for="signup-tab" class="link">Sign up here</label></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIGNUP PAGE -->
+    <section id="signup" class="page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <h2>Create Account</h2>
+                <form class="auth-form" id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" name="password" required placeholder="Create a password (min 6 characters)">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm">Confirm Password</label>
+                        <input type="password" id="signup-confirm" name="confirm" required placeholder="Confirm your password">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-category">Preferred Category</label>
+                        <select id="signup-category" name="category">
+                            <option value="">Select a category</option>
+                            <option value="science">Science</option>
+                            <option value="history">History</option>
+                            <option value="geography">Geography</option>
+                            <option value="technology">Technology</option>
+                            <option value="sports">Sports</option>
+                        </select>
+                    </div>
+                    <label class="checkbox">
+                        <input type="checkbox" required> I agree to the Terms & Conditions
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+                </form>
+                <p class="auth-link">Already have an account? <label for="login-tab" class="link">Login here</label></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ PAGE -->
+    <section id="quiz" class="page">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h2>QuizMaster - Interactive Quiz</h2>
+                <div class="quiz-info">
+                    <div class="quiz-timer">
+                        <span class="timer-label">Time Remaining:</span>
+                        <span class="timer-display" id="timerDisplay">05:00</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" id="quizProgress" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quizStartScreen" class="quiz-start-screen">
+                <div class="start-content">
+                    <h3>Ready to Test Your Knowledge?</h3>
+                    <p>You will have 5 minutes to answer 8 random questions.</p>
+                    <button class="btn btn-primary btn-lg" onclick="initializeQuiz()">Start Quiz</button>
+                </div>
+            </div>
+
+            <div class="quiz-content" id="quizContent" style="display: none;">
+                <!-- Questions will be dynamically loaded here -->
+            </div>
+
+            <div class="quiz-footer" id="quizFooter" style="display: none;">
+                <button class="btn btn-outline" id="prevBtn" onclick="previousQuestion()">Previous</button>
+                <span class="question-indicator">Question <span id="currentQ">1</span> of <span id="totalQ">8</span></span>
+                <button class="btn btn-outline" id="nextBtn" onclick="nextQuestion()">Next</button>
+                <button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()">Submit Quiz</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TASK MANAGER PAGE -->
+    <section id="tasks" class="page">
+        <div class="tasks-container">
+            <div class="tasks-header">
+                <h2>Task Manager</h2>
+                <div class="task-filters">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Completed</button>
+                    <button class="filter-btn">Pending</button>
+                </div>
+            </div>
+
+            <div class="tasks-content">
+                <div class="task-input">
+                    <input type="text" placeholder="Add a new task..." class="task-field" id="taskInput">
+                    <select id="prioritySelect" class="priority-select">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="addTask()">Add Task</button>
+                </div>
+
+                <div class="task-filters">
+                    <button class="filter-btn active" onclick="filterTasks('all')">All</button>
+                    <button class="filter-btn" onclick="filterTasks('completed')">Completed</button>
+                    <button class="filter-btn" onclick="filterTasks('pending')">Pending</button>
+                </div>
+
+                <div class="tasks-list" id="tasksList">
+                    <!-- Tasks will be dynamically loaded here -->
+                </div>
+
+                <div class="task-stats">
+                    <div class="stat">
+                        <span class="stat-label">Total Tasks</span>
+                        <span class="stat-value" id="totalTasksCount">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Completed</span>
+                        <span class="stat-value" id="completedTasksCount">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Pending</span>
+                        <span class="stat-value" id="pendingTasksCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 QuizMaster. All rights reserved.</p>
+    </footer>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <!-- Quiz Results Modal -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Quiz Results</h2>
+            <div class="result-details">
+                <p>Your Score: <span id="finalScore">0</span>/<span id="finalTotal">8</span></p>
+                <p>Percentage: <span id="finalPercentage">0</span>%</p>
+            </div>
+            <button class="btn btn-primary" onclick="returnToHome()">Return to Home</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/tasks.js"></script>
+</body>
+</html>
